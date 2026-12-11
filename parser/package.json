@@ -1,0 +1,14 @@
+{
+  "name": "khm-svitlo-parser",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Парсер графіка погодинних відключень Хмельницькобленерго → data.json",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "update": "node src/update.js --out ../data.json",
+    "test": "node --test test/*.test.js"
+  }
+}

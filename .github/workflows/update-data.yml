@@ -1,0 +1,45 @@
+name: Оновлення data.json
+
+on:
+  schedule:
+    - cron: '*/15 * * * *' # GitHub може запізнюватися на 5–20 хв
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Парсинг hoe.com.ua
+        working-directory: parser
+        run: node src/update.js --out ../data.json --heartbeat 60
+
+      - name: Коміт, якщо data.json змінився
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          if git diff --cached --quiet; then
+            echo "Без змін"
+            exit 0
+          fi
+          REV=$(node -p "const d=require('./data.json'); (d.ok ? '' : 'ПОМИЛКА ') + d.date + ' ред. ' + (d.revision ?? '—')")
+          git commit -m "data: $REV"
+          for i in 1 2 3; do
+            git pull --rebase --quiet && git push && exit 0
+            sleep 5
+          done
+          exit 1
