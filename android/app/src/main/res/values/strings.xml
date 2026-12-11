@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Світло Хм</string>
+    <string name="widget_name">Світло: графік</string>
+    <string name="widget_description">Графік відключень для вашої підчерги (Хмельницькобленерго)</string>
+    <string name="config_title">Оберіть свою підчергу</string>
+    <string name="config_hint">Дізнатися підчергу: hoe.com.ua/shutdown/queue або Telegram-бот @KhmEnergobot (за номером особового рахунку). Будинок може мати кілька черг.</string>
+    <string name="config_save">Зберегти</string>
+</resources>
